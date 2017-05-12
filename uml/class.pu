@@ -1,0 +1,128 @@
+@startuml
+' package and class defs
+
+class WindowController {
+    - rpg::WINDOW *current
+    change_window()
+}
+
+WindowController -- Window
+
+package Window {
+    class Window {
+        vector<WINDOW> *window
+
+        {abstract} draw();
+    }
+
+    class StartWindow {
+        select_command()
+    }
+
+    package MapWindow {
+        class MapWindow
+        class BattaleWindow
+
+        MapWindow <|-- BattaleWindow
+
+
+}
+
+    package ListWindow {
+        class ListWindow
+        class ItemWindow
+        class LoadMenuWindow
+        class SaveMenuWindow
+        class ShopWindow
+
+        Window <|-- ListWindow
+        ListWindow <|-- ItemWindow
+        ListWindow <|-- LoadMenuWindow
+        ListWindow <|--SaveMenuWindow
+        ListWindow <|--ShopWindow
+    }
+
+    class LoadMenuWindow
+
+
+    class BattaleWindow
+    class MenuWindow
+    class EquipMenuWindow
+    class StatusWindow
+    class ItemWindow
+
+
+    Window <|-- StartWindow
+    Window <|-- MapWindow
+    Window <|-- MenuWindow
+    Window <|-- StatusWindow
+    Window <|-- EquipMenuWindow
+
+
+}
+@enduml
+
+@startuml
+
+package Command {
+    class Command {
+        string name
+        signal selected;
+        bool do()
+    }
+
+
+
+    package ChangeWindowCommand {
+        class ChangeWindowCommand
+        class SaveCommand
+        class LoadCommand
+
+
+        Command <|-- ChangeWindowCommand
+        ChangeWindowCommand <|-- SaveCommand
+        ChangeWindowCommand <|-- LoadCommand
+
+    }
+
+    package MapCommand {
+        class MapCommand
+        class InvestigateCommand
+
+
+        Command <|-- MapCommand
+        MapCommand <|-- InvestigateCommand
+
+
+    }
+
+    package BattleCommand {
+        class BattleCommand
+        class MoveCommand
+        class ActionCommand
+        class MagicCommand
+        class ItemCommand
+
+        Command <|-- BattleCommand
+        BattleCommand <|-- MoveCommand
+        BattleCommand <|-- ItemCommand
+        BattleCommand <|-- ActionCommand
+        ActionCommand <|-- AttackCommand
+        ActionCommand <|-- MagicCommand
+
+    }
+
+    package MenuCommand {
+
+}
+
+}
+
+
+
+
+
+
+
+
+@enduml

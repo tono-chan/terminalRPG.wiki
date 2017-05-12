@@ -1,0 +1,8 @@
+@startuml
+
+activate メイン関数
+
+activate スタートメニュー
+
+
+@enduml
