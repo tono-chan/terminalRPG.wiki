@@ -1,8 +1,16 @@
 @startuml
+TITLE 移動シークエンス
 
-activate メイン関数
+activate ユーザー
+    ユーザー -> キャラクター : 移動コマンド選択
+    activate キャラクター
+        キャラクター -> MapModel : 移動可能か？
+            activate MapModel
+                MapModel --> キャラクター
+            deactivate MapModel
 
-activate スタートメニュー
+deactivate ユーザー
+
 
 
 @enduml
