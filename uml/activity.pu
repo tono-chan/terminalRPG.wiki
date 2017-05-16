@@ -12,3 +12,30 @@ start
 end
 
 @enduml
+
+@startuml
+
+TITLE Save
+
+start
+
+:セーブコマンド呼び出し;
+
+:セーブデータリストから保存先を選択;
+
+:jsonファイルに書き出し;
+
+end
+
+start
+
+:ロードコマンド呼び出し;
+
+:セーブデータリストから読み込み先を選択;
+
+:jsonファイルから読み込み;
+
+end
+
+
+@enduml

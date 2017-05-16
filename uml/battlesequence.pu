@@ -1,0 +1,37 @@
+@startuml
+
+BattleScene --> BattaleWindow : 描画指示
+BattaleWindow --> MapModel : マップデータリクエスト
+MapModel --> BattaleWindow : マップデータ
+
+@enduml
+
+@startuml
+
+:start;
+
+:戦闘開始;
+
+repeat
+
+:キャラクターの行動順序決定;
+
+if (アクティブキャラクターは味方か) then (true)
+    :コマンド選択;
+else (false)
+    :自動行動決定;
+endif
+
+:キャラクター行動;
+
+repeat while ( 戦闘状態か )
+
+:終了処理;
+
+:end;
+
+@enduml
+
+@startuml
+
+@enduml

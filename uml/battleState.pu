@@ -1,0 +1,10 @@
+@startuml
+
+TITLE 戦闘遷移
+
+[*] --> 戦闘開始
+
+
+
+
+@enduml
